@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OFA GROUP 経理入力フォーム</title>
+
+  <!-- フォント（任意） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ofa-yellow:#F9CA24;
+      --ofa-blue:#3498DB;
+      --ofa-green:#17B978;
+      --ofa-red:#E74C3C;
+      --bg-soft:#F7F9FB;
+      --card-bg:#FFFFFF;
+      --text-main:#2C3E50;
+      --border:#E0E0E0;
+    }
+
+    * { box-sizing:border-box; }
+
+    body{
+      margin:0;
+      padding:0;
+      font-family:'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:linear-gradient(135deg,#f6f9fc,#e9f7ff);
+      color:var(--text-main);
+    }
+
+    .wrapper{
+      max-width:1100px;
+      margin:0 auto;
+      padding:16px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:16px;
+    }
+    header h1{
+      margin:0;
+      font-size:1.4rem;
+      font-weight:900;
+    }
+    header p{
+      margin:4px 0 0;
+      font-size:0.85rem;
+      opacity:0.8;
+    }
+
+    .card{
+      background:var(--card-bg);
+      border-radius:14px;
+      box-shadow:0 10px 25px rgba(0,0,0,0.04);
+      padding:16px;
+      margin-bottom:16px;
+      border:1px solid rgba(0,0,0,0.02);
+    }
+
+    /* タブ */
+    .tabs{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .tab-btn{
+      flex:1;
+      min-width:120px;
+      border:none;
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:0.85rem;
+      cursor:pointer;
+      background:#f0f2f5;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:4px;
+      transition:all 0.18s ease;
+      white-space:nowrap;
+    }
+    .tab-btn span.icon{
+      font-size:1.1rem;
+    }
+    .tab-btn.active{
+      background:var(--ofa-blue);
+      color:#fff;
+      box-shadow:0 4px 12px rgba(52,152,219,0.35);
+    }
+
+    .badge{
+      display:inline-block;
+      padding:2px 8px;
+      border-radius:999px;
+      font-size:0.7rem;
+      background:#eef3ff;
+      color:#445;
+      margin-left:6px;
+    }
+
+    form{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+      gap:10px 14px;
+      align-items:flex-end;
+    }
+
+    .form-group{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      font-size:0.8rem;
+    }
+
+    label{
+      font-weight:700;
+      font-size:0.78rem;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea{
+      padding:7px 8px;
+      border-radius:8px;
+      border:1px solid var(--border);
+      font-size:0.85rem;
+      outline:none;
+      transition:border-color 0.15s ease, box-shadow 0.15s ease;
+      background:#fbfcff;
+    }
+    input:focus,
+    select:focus,
+    textarea:focus{
+      border-color:var(--ofa-blue);
+      box-shadow:0 0 0 2px rgba(52,152,219,0.18);
+    }
+
+    textarea{
+      resize:vertical;
+      min-height:36px;
+    }
+
+    .btn-primary{
+      padding:10px 14px;
+      border-radius:999px;
+      border:none;
+      background:var(--ofa-green);
+      color:#fff;
+      font-weight:700;
+      font-size:0.9rem;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(23,185,120,0.35);
+      transition:transform 0.1s ease, box-shadow 0.1s ease;
+      width:100%;
+    }
+    .btn-primary:active{
+      transform:translateY(1px);
+      box-shadow:0 2px 8px rgba(23,185,120,0.28);
+    }
+
+    .btn-secondary{
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-size:0.78rem;
+      cursor:pointer;
+    }
+
+    .toolbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:8px;
+      font-size:0.8rem;
+    }
+
+    .toolbar-right{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      font-size:0.78rem;
+    }
+    thead{
+      background:#f5f7fb;
+    }
+    th,td{
+      padding:6px 8px;
+      border-bottom:1px solid #eef0f5;
+      text-align:left;
+      white-space:nowrap;
+    }
+    th:nth-child(5),
+    td:nth-child(5){
+      text-align:right;
+    }
+    tr:nth-child(even) td{
+      background:#fafbff;
+    }
+    .empty{
+      text-align:center;
+      padding:16px 0;
+      font-size:0.8rem;
+      color:#999;
+    }
+
+    .total-row{
+      background:#fdf6e3;
+      font-weight:700;
+    }
+
+    @media (max-width:768px){
+      .toolbar{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      th,td{
+        font-size:0.72rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>OFA GROUP 経理入力フォーム</h1>
+      <p>売上入金・委託支払・事務経費支払・口座残高を一元管理</p>
+    </header>
+
+    <!-- 入力ブロック -->
+    <section class="card">
+      <div class="tabs">
+        <button class="tab-btn active" data-category="売上入金">
+          <span class="icon">💰</span>売上入金
+        </button>
+        <button class="tab-btn" data-category="委託支払">
+          <span class="icon">📤</span>委託支払
+        </button>
+        <button class="tab-btn" data-category="事務経費支払">
+          <span class="icon">🧾</span>事務経費支払
+        </button>
+        <button class="tab-btn" data-category="口座残高">
+          <span class="icon">🏦</span>口座残高
+        </button>
+      </div>
+
+      <p style="font-size:0.78rem;margin:0 0 10px;">
+        現在の入力区分：
+        <strong id="currentCategoryLabel">売上入金</strong>
+        <span class="badge">タブで切替</span>
+      </p>
+
+      <form id="entryForm">
+        <div class="form-group">
+          <label for="date">日付</label>
+          <input type="date" id="date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="client">取引先（顧客 / 委託先 / 銀行など）</label>
+          <input type="text" id="client" placeholder="例）Amazon・OFA鹿児島・○○銀行" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">内容 / 摘要</label>
+          <input type="text" id="description" placeholder="例）宅配売上入金、○月分委託費、事務所家賃 など" required>
+        </div>
+
+        <div class="form-group">
+          <label for="amount">金額（円）</label>
+          <input type="number" id="amount" min="0" step="1" required>
+        </div>
+
+        <div class="form-group">
+          <label for="paymentMethod">支払 / 入金方法</label>
+          <select id="paymentMethod">
+            <option value="">選択してください</option>
+            <option value="銀行振込">銀行振込</option>
+            <option value="現金">現金</option>
+            <option value="クレジットカード">クレジットカード</option>
+            <option value="口座振替">口座振替</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="account">口座名 / 補足</label>
+          <input type="text" id="account" placeholder="例）鹿児島銀行 普通XXXX / 本社経理口座 など">
+        </div>
+
+        <div class="form-group" style="grid-column:1/-1;">
+          <label for="note">メモ（任意）</label>
+          <textarea id="note" placeholder="補足があれば記入"></textarea>
+        </div>
+
+        <div class="form-group" style="grid-column:1/-1;">
+          <button type="submit" class="btn-primary">この内容で登録する</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 一覧ブロック -->
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <strong id="listTitle">売上入金の一覧</strong>
+        </div>
+        <div class="toolbar-right">
+          <button id="downloadCsv" class="btn-secondary">全データをCSVでダウンロード</button>
+          <button id="clearCurrent" class="btn-secondary" style="color:var(--ofa-red);border-color:#f3b1aa;">
+            表示中の区分だけ削除
+          </button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>区分</th>
+              <th>取引先</th>
+              <th>内容</th>
+              <th>金額</th>
+              <th>方法</th>
+              <th>口座 / 補足</th>
+              <th>メモ</th>
+            </tr>
+          </thead>
+          <tbody id="recordBody">
+            <tr><td colspan="8" class="empty">まだ登録がありません</td></tr>
+          </tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="4">表示中の合計</td>
+              <td id="currentTotal">0</td>
+              <td colspan="3"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // --- 定数・状態 ---
+    const STORAGE_KEY = 'ofaKeiriRecordsV1';
+    let records = [];
+    let currentCategory = '売上入金';
+
+    const categoryLabels = {
+      '売上入金':'売上入金の一覧',
+      '委託支払':'委託支払の一覧',
+      '事務経費支払':'事務経費支払の一覧',
+      '口座残高':'口座残高の一覧'
+    };
+
+    // --- DOM取得 ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const currentCategoryLabel = document.getElementById('currentCategoryLabel');
+    const entryForm = document.getElementById('entryForm');
+    const recordBody = document.getElementById('recordBody');
+    const listTitle = document.getElementById('listTitle');
+    const currentTotalEl = document.getElementById('currentTotal');
+    const downloadCsvBtn = document.getElementById('downloadCsv');
+    const clearCurrentBtn = document.getElementById('clearCurrent');
+
+    // --- localStorage読み込み ---
+    function loadRecords(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        records = raw ? JSON.parse(raw) : [];
+      }catch(e){
+        records = [];
+      }
+    }
+
+    function saveRecords(){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    // --- 表示更新 ---
+    function formatNumber(n){
+      return n.toLocaleString('ja-JP');
+    }
+
+    function renderTable(){
+      const filtered = records.filter(r => r.category === currentCategory);
+      recordBody.innerHTML = '';
+
+      if(filtered.length === 0){
+        const tr = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = 8;
+        td.className = 'empty';
+        td.textContent = 'まだ登録がありません';
+        tr.appendChild(td);
+        recordBody.appendChild(tr);
+        currentTotalEl.textContent = '0';
+        return;
+      }
+
+      let total = 0;
+      filtered.forEach(rec => {
+        const tr = document.createElement('tr');
+        total += Number(rec.amount || 0);
+
+        tr.innerHTML = `
+          <td>${rec.date || ''}</td>
+          <td>${rec.category || ''}</td>
+          <td>${rec.client || ''}</td>
+          <td>${rec.description || ''}</td>
+          <td>${formatNumber(Number(rec.amount || 0))}</td>
+          <td>${rec.paymentMethod || ''}</td>
+          <td>${rec.account || ''}</td>
+          <td>${rec.note || ''}</td>
+        `;
+        recordBody.appendChild(tr);
+      });
+
+      currentTotalEl.textContent = formatNumber(total);
+    }
+
+    // --- 初期化 ---
+    loadRecords();
+    renderTable();
+
+    // デフォルト日付：今日
+    (function setToday(){
+      const today = new Date();
+      const y = today.getFullYear();
+      const m = String(today.getMonth() + 1).padStart(2,'0');
+      const d = String(today.getDate()).padStart(2,'0');
+      document.getElementById('date').value = `${y}-${m}-${d}`;
+    })();
+
+    // --- タブ切り替え ---
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        currentCategory = btn.dataset.category;
+        currentCategoryLabel.textContent = currentCategory;
+        listTitle.textContent = categoryLabels[currentCategory] || currentCategory + 'の一覧';
+
+        renderTable();
+      });
+    });
+
+    // --- フォーム送信 ---
+    entryForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = {
+        id: Date.now(),
+        category: currentCategory,
+        date: document.getElementById('date').value,
+        client: document.getElementById('client').value.trim(),
+        description: document.getElementById('description').value.trim(),
+        amount: Number(document.getElementById('amount').value || 0),
+        paymentMethod: document.getElementById('paymentMethod').value,
+        account: document.getElementById('account').value.trim(),
+        note: document.getElementById('note').value.trim()
+      };
+
+      if(!data.date || !data.client || !data.description || !data.amount){
+        alert('日付 / 取引先 / 内容 / 金額 は必須です。');
+        return;
+      }
+
+      records.push(data);
+      saveRecords();
+      renderTable();
+
+      // 金額だけクリアして連続入力しやすくする
+      document.getElementById('amount').value = '';
+      document.getElementById('description').value = '';
+      document.getElementById('note').value = '';
+      document.getElementById('description').focus();
+    });
+
+    // --- CSVダウンロード（全データ） ---
+    function convertToCsv(data){
+      const header = ['日付','区分','取引先','内容','金額','方法','口座/補足','メモ'];
+      const rows = data.map(r => [
+        r.date || '',
+        r.category || '',
+        r.client || '',
+        r.description || '',
+        r.amount || '',
+        r.paymentMethod || '',
+        r.account || '',
+        r.note || ''
+      ]);
+
+      const csv = [header, ...rows]
+        .map(row => row
+          .map(v => `"${String(v).replace(/"/g,'""')}"`)
+          .join(',')
+        )
+        .join('\r\n');
+
+      return csv;
+    }
+
+    downloadCsvBtn.addEventListener('click', () => {
+      if(records.length === 0){
+        alert('まだデータがありません。');
+        return;
+      }
+      const csv = convertToCsv(records);
+      const blob = new Blob([csv], {type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth()+1).padStart(2,'0');
+      const d = String(now.getDate()).padStart(2,'0');
+      a.download = `ofa_keiri_records_${y}${m}${d}.csv`;
+
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // --- 表示中の区分だけ削除 ---
+    clearCurrentBtn.addEventListener('click', () => {
+      if(!confirm(`${currentCategory} のデータをすべて削除しますか？\n（この区分のみ削除／他の区分は残ります）`)){
+        return;
+      }
+      records = records.filter(r => r.category !== currentCategory);
+      saveRecords();
+      renderTable();
+    });
+  </script>
+</body>
+</html>
