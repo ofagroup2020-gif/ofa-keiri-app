@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>OFA GROUP 業務アプリポータル</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --ofa-yellow:#F9CA24;
+      --ofa-blue:#3498DB;
+      --ofa-green:#17B978;
+      --ofa-red:#E74C3C;
+      --bg-soft:#F7F9FB;
+      --card-bg:#FFFFFF;
+      --text-main:#2C3E50;
+      --border:#E0E0E0;
+    }
+
+    * { box-sizing:border-box; }
+
+    body{
+      margin:0;
+      font-family:'Noto Sans JP',system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:linear-gradient(135deg,#f6f9fc,#e9f7ff);
+      color:var(--text-main);
+    }
+
+    .wrapper{
+      max-width:960px;
+      margin:0 auto;
+      padding:20px 16px 40px;
+    }
+
+    header{
+      text-align:center;
+      margin-bottom:18px;
+    }
+
+    header .logo{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      width:72px;
+      height:72px;
+      border-radius:20px;
+      background:radial-gradient(circle at 20% 0%,#fff 0,#ffeaa7 40%,#f9ca24 100%);
+      box-shadow:0 10px 25px rgba(0,0,0,0.08);
+      margin-bottom:8px;
+      font-weight:900;
+      font-size:1.1rem;
+    }
+
+    header h1{
+      margin:0;
+      font-size:1.4rem;
+      font-weight:900;
+    }
+
+    header p{
+      margin:4px 0 0;
+      font-size:0.85rem;
+      opacity:0.8;
+    }
+
+    .card{
+      background:var(--card-bg);
+      border-radius:16px;
+      box-shadow:0 12px 28px rgba(0,0,0,0.06);
+      padding:16px;
+      border:1px solid rgba(0,0,0,0.03);
+      margin-bottom:20px;
+    }
+
+    .card-title{
+      font-size:0.95rem;
+      font-weight:700;
+      margin-bottom:8px;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+    .card-title span.icon{
+      font-size:1.1rem;
+    }
+
+    .apps-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:10px;
+    }
+
+    .app-btn{
+      border-radius:14px;
+      padding:12px 10px;
+      border:1px solid var(--border);
+      background:#ffffffcc;
+      text-decoration:none;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      transition:transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+
+    .app-btn-main{
+      font-size:0.9rem;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+      gap:6px;
+    }
+
+    .app-btn-sub{
+      font-size:0.75rem;
+      opacity:0.8;
+    }
+
+    .app-btn span.icon{
+      font-size:1.1rem;
+    }
+
+    .app-btn.primary{
+      border-color:var(--ofa-yellow);
+      box-shadow:0 8px 18px rgba(249,202,36,0.35);
+      background:linear-gradient(135deg,#fff9e6,#ffeaa7);
+    }
+
+    .app-btn:hover{
+      transform:translateY(-1px);
+      box-shadow:0 10px 24px rgba(0,0,0,0.08);
+      border-color:var(--ofa-blue);
+    }
+
+    .info{
+      font-size:0.75rem;
+      color:#777;
+      margin-top:6px;
+      line-height:1.5;
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      font-size:0.7rem;
+      color:#999;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <div class="logo">OFA</div>
+      <h1>OFA GROUP 業務アプリポータル</h1>
+      <p>点呼・車両・経理・メンバーサイトを1つに集約</p>
+    </header>
+
+    <section class="card">
+      <div class="card-title">
+        <span class="icon">🚀</span>
+        今日使うアプリを選択してください
+      </div>
+      <div class="apps-grid">
+        <!-- 経理入力フォーム -->
+        <a class="app-btn primary" href="./keiri_form.html">
+          <div class="app-btn-main">
+            <span class="icon">💰</span>
+            経理入力フォーム
+          </div>
+          <div class="app-btn-sub">
+            売上入金・委託支払・事務経費・口座残高を入力 &amp; CSV保存
+          </div>
+        </a>
+
+        <!-- これ以降は今後実装予定のリンク。URLが出来たら差し替え -->
+        <a class="app-btn" href="#">
+          <div class="app-btn-main">
+            <span class="icon">🧾</span>
+            Web点呼アプリ
+          </div>
+          <div class="app-btn-sub">
+            出庫・帰庫点呼、アルコールチェック記録（準備中）
+          </div>
+        </a>
+
+        <a class="app-btn" href="#">
+          <div class="app-btn-main">
+            <span class="icon">🚐</span>
+            車両管理・整備記録
+          </div>
+          <div class="app-btn-sub">
+            車検・オイル・タイヤ・保険管理（準備中）
+          </div>
+        </a>
+
+        <a class="app-btn" href="#">
+          <div class="app-btn-main">
+            <span class="icon">💬</span>
+            メンバー専用ポータル
+          </div>
+          <div class="app-btn-sub">
+            マニュアル・掲示板・メンバーシップLINE（準備中）
+          </div>
+        </a>
+      </div>
+
+      <div class="info">
+        ※「準備中」のボタンは、リンク先が出来しだい URL を差し替えて使えます。<br>
+        ※ 経理フォームはスマホ横持ち推奨。データはブラウザ内（localStorage）に保存されます。
+      </div>
+    </section>
+
+    <footer>
+      © OFA GROUP / One For All, All For One
+    </footer>
+  </div>
+</body>
+</html>
